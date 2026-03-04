@@ -1,0 +1,3 @@
+REQ_RST: When rst_n is low, valid shall be low.
+REQ_GNT: If req && ready, then grant shall be high in next cycle.
+REQ_SAFE: ack shall never be high when busy is low.
