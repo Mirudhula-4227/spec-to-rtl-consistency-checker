@@ -1,8 +1,8 @@
 {
   "inputs": {
-    "spec": "examples/spec.txt",
+    "spec": "/Users/mirudhulam/Documents/Playground/examples/spec.txt",
     "rtl": [
-      "examples/rtl.sv"
+      "/Users/mirudhulam/Documents/Playground/examples/rtl.sv"
     ]
   },
   "summary": {
@@ -35,7 +35,7 @@
       "mapped_signal": "valid",
       "mapping_score": 1.0,
       "confidence": 0.97,
-      "generated_sva": "property p_REQ_RST; @(posedge clk) (rst_n == 0) |-> (valid == 0); endproperty\\nassert property(p_REQ_RST);"
+      "generated_sva": "property p_REQ_RST; @(posedge clk) (rst_n == 0) |-> (valid == 0); endproperty\nassert property(p_REQ_RST);"
     },
     {
       "req_id": "REQ_GNT",
@@ -47,7 +47,7 @@
       "mapped_signal": "grant",
       "mapping_score": 1.0,
       "confidence": 0.975,
-      "generated_sva": "property p_REQ_GNT; @(posedge clk) disable iff (!rst_n) (req  and  ready) |=> (grant == 1); endproperty\\nassert property(p_REQ_GNT);"
+      "generated_sva": "property p_REQ_GNT; @(posedge clk) disable iff (!rst_n) (req  and  ready) |=> (grant == 1); endproperty\nassert property(p_REQ_GNT);"
     },
     {
       "req_id": "REQ_SAFE",
@@ -59,7 +59,7 @@
       "mapped_signal": "ack",
       "mapping_score": 1.0,
       "confidence": 1.0,
-      "generated_sva": "property p_REQ_SAFE; @(posedge clk) disable iff (!rst_n) (busy == 0) |-> !(ack == 1); endproperty\\nassert property(p_REQ_SAFE);"
+      "generated_sva": "property p_REQ_SAFE; @(posedge clk) disable iff (!rst_n) (busy == 0) |-> !(ack == 1); endproperty\nassert property(p_REQ_SAFE);"
     }
   ],
   "ignored_spec_lines": []

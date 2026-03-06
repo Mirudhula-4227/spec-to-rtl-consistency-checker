@@ -1,0 +1,174 @@
+{
+  "inputs": {
+    "spec": "/Users/mirudhulam/Documents/Playground/runs/20260306T095231Z-31311e23/inputs/spec_extended.txt",
+    "rtl": [
+      "/Users/mirudhulam/Documents/Playground/runs/20260306T095231Z-31311e23/inputs/rtl.sv"
+    ]
+  },
+  "summary": {
+    "PASS": 11,
+    "FAIL": 0,
+    "UNKNOWN": 1
+  },
+  "category_summary": {
+    "protocol": 4,
+    "logic": 7,
+    "timing": 1
+  },
+  "rtl_structure": {
+    "modules": [
+      "example"
+    ],
+    "signal_count": 8,
+    "always_blocks": 1,
+    "case_count": 0,
+    "dependency_edge_count": 2
+  },
+  "results": [
+    {
+      "req_id": "REQ_001",
+      "text": "When rst_n is low, valid shall be low.",
+      "kind": "reset_force",
+      "category": "protocol",
+      "status": "PASS",
+      "evidence": "reset-like condition located; forced assignment located",
+      "mapped_signal": "valid",
+      "mapping_score": 1.0,
+      "confidence": 0.97,
+      "generated_sva": "property p_REQ_001; @(posedge clk) (rst_n == 0) |-> (valid == 0); endproperty\nassert property(p_REQ_001);"
+    },
+    {
+      "req_id": "REQ_002",
+      "text": "When rst_n is low, grant shall be low.",
+      "kind": "reset_force",
+      "category": "logic",
+      "status": "PASS",
+      "evidence": "reset-like condition located; forced assignment located",
+      "mapped_signal": "grant",
+      "mapping_score": 1.0,
+      "confidence": 0.97,
+      "generated_sva": "property p_REQ_002; @(posedge clk) (rst_n == 0) |-> (grant == 0); endproperty\nassert property(p_REQ_002);"
+    },
+    {
+      "req_id": "REQ_003",
+      "text": "When rst_n is low, ack shall be low.",
+      "kind": "reset_force",
+      "category": "logic",
+      "status": "PASS",
+      "evidence": "reset-like condition located; forced assignment located",
+      "mapped_signal": "ack",
+      "mapping_score": 1.0,
+      "confidence": 0.97,
+      "generated_sva": "property p_REQ_003; @(posedge clk) (rst_n == 0) |-> (ack == 0); endproperty\nassert property(p_REQ_003);"
+    },
+    {
+      "req_id": "REQ_004",
+      "text": "If req && ready, then grant shall be high.",
+      "kind": "implication",
+      "category": "protocol",
+      "status": "PASS",
+      "evidence": "condition+assignment heuristic evaluated",
+      "mapped_signal": "grant",
+      "mapping_score": 1.0,
+      "confidence": 0.96,
+      "generated_sva": "property p_REQ_004; @(posedge clk) disable iff (!rst_n) (req  and  ready) |-> (grant == 1); endproperty\nassert property(p_REQ_004);"
+    },
+    {
+      "req_id": "REQ_005",
+      "text": "If req && ready, then grant shall be high in next cycle.",
+      "kind": "implication",
+      "category": "timing",
+      "status": "UNKNOWN",
+      "evidence": "condition+assignment heuristic evaluated",
+      "mapped_signal": "grant",
+      "mapping_score": 1.0,
+      "confidence": 0.975,
+      "generated_sva": "property p_REQ_005; @(posedge clk) disable iff (!rst_n) (req  and  ready) |=> (grant == 1); endproperty\nassert property(p_REQ_005);"
+    },
+    {
+      "req_id": "REQ_006",
+      "text": "If req, then grant shall be high.",
+      "kind": "implication",
+      "category": "logic",
+      "status": "PASS",
+      "evidence": "condition+assignment heuristic evaluated",
+      "mapped_signal": "grant",
+      "mapping_score": 1.0,
+      "confidence": 0.96,
+      "generated_sva": "property p_REQ_006; @(posedge clk) disable iff (!rst_n) (req) |-> (grant == 1); endproperty\nassert property(p_REQ_006);"
+    },
+    {
+      "req_id": "REQ_007",
+      "text": "ack shall never be high when busy is low.",
+      "kind": "never",
+      "category": "logic",
+      "status": "PASS",
+      "evidence": "guard/assertion pattern found",
+      "mapped_signal": "ack",
+      "mapping_score": 1.0,
+      "confidence": 1.0,
+      "generated_sva": "property p_REQ_007; @(posedge clk) disable iff (!rst_n) (busy == 0) |-> !(ack == 1); endproperty\nassert property(p_REQ_007);"
+    },
+    {
+      "req_id": "REQ_008",
+      "text": "valid shall be high only when ready is high.",
+      "kind": "only_when",
+      "category": "protocol",
+      "status": "PASS",
+      "evidence": "implication inversion check (only-when)",
+      "mapped_signal": "valid",
+      "mapping_score": 1.0,
+      "confidence": 0.98,
+      "generated_sva": "property p_REQ_008; @(posedge clk) disable iff (!rst_n) (valid == 1) |-> (ready == 1); endproperty\nassert property(p_REQ_008);"
+    },
+    {
+      "req_id": "REQ_009",
+      "text": "grant shall be high only when req is high.",
+      "kind": "only_when",
+      "category": "logic",
+      "status": "PASS",
+      "evidence": "implication inversion check (only-when)",
+      "mapped_signal": "grant",
+      "mapping_score": 1.0,
+      "confidence": 0.98,
+      "generated_sva": "property p_REQ_009; @(posedge clk) disable iff (!rst_n) (grant == 1) |-> (req == 1); endproperty\nassert property(p_REQ_009);"
+    },
+    {
+      "req_id": "REQ_010",
+      "text": "If busy, then ack shall be high.",
+      "kind": "implication",
+      "category": "logic",
+      "status": "PASS",
+      "evidence": "condition+assignment heuristic evaluated",
+      "mapped_signal": "ack",
+      "mapping_score": 1.0,
+      "confidence": 0.96,
+      "generated_sva": "property p_REQ_010; @(posedge clk) disable iff (!rst_n) (busy) |-> (ack == 1); endproperty\nassert property(p_REQ_010);"
+    },
+    {
+      "req_id": "REQ_011",
+      "text": "If !busy, then ack shall be low.",
+      "kind": "implication",
+      "category": "logic",
+      "status": "PASS",
+      "evidence": "condition+assignment heuristic evaluated",
+      "mapped_signal": "ack",
+      "mapping_score": 1.0,
+      "confidence": 0.96,
+      "generated_sva": "property p_REQ_011; @(posedge clk) disable iff (!rst_n) (!busy) |-> (ack == 0); endproperty\nassert property(p_REQ_011);"
+    },
+    {
+      "req_id": "REQ_012",
+      "text": "If ready, then valid shall be high.",
+      "kind": "implication",
+      "category": "protocol",
+      "status": "PASS",
+      "evidence": "condition+assignment heuristic evaluated",
+      "mapped_signal": "valid",
+      "mapping_score": 1.0,
+      "confidence": 0.96,
+      "generated_sva": "property p_REQ_012; @(posedge clk) disable iff (!rst_n) (ready) |-> (valid == 1); endproperty\nassert property(p_REQ_012);"
+    }
+  ],
+  "ignored_spec_lines": []
+}

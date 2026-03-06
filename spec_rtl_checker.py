@@ -385,23 +385,23 @@ def gen_sva(req: Requirement, clk: str, rst_n: str) -> str:
     cond = req.condition
     if req.kind == "reset_force":
         return (
-            f"property p_{req.req_id}; @(posedge {clk}) ({cond}) |-> ({req.signal} == {req.value}); endproperty\\n"
+            f"property p_{req.req_id}; @(posedge {clk}) ({cond}) |-> ({req.signal} == {req.value}); endproperty\n"
             f"assert property(p_{req.req_id});"
         )
     if req.kind == "implication":
         op = "|=>" if req.next_cycle else "|->"
         return (
-            f"property p_{req.req_id}; @(posedge {clk}) disable iff (!{rst_n}) ({cond}) {op} ({req.signal} == {req.value}); endproperty\\n"
+            f"property p_{req.req_id}; @(posedge {clk}) disable iff (!{rst_n}) ({cond}) {op} ({req.signal} == {req.value}); endproperty\n"
             f"assert property(p_{req.req_id});"
         )
     if req.kind == "never":
         return (
-            f"property p_{req.req_id}; @(posedge {clk}) disable iff (!{rst_n}) ({req.condition}) |-> !({req.signal} == {req.value}); endproperty\\n"
+            f"property p_{req.req_id}; @(posedge {clk}) disable iff (!{rst_n}) ({req.condition}) |-> !({req.signal} == {req.value}); endproperty\n"
             f"assert property(p_{req.req_id});"
         )
     if req.kind == "only_when":
         return (
-            f"property p_{req.req_id}; @(posedge {clk}) disable iff (!{rst_n}) ({req.signal} == {req.value}) |-> ({req.condition}); endproperty\\n"
+            f"property p_{req.req_id}; @(posedge {clk}) disable iff (!{rst_n}) ({req.signal} == {req.value}) |-> ({req.condition}); endproperty\n"
             f"assert property(p_{req.req_id});"
         )
     return f"// Unable to generate SVA for {req.req_id}"
@@ -568,6 +568,25 @@ def run_check(
     return create_report(results, ignored, rtl, spec_path, rtl_paths)
 
 
+def run_check_with_formal(
+    spec_path: pathlib.Path,
+    rtl_paths: List[pathlib.Path],
+    clk: str,
+    rst_n: str,
+    use_yosys: bool,
+) -> Tuple[dict, str]:
+    spec_text = load_spec_text(spec_path)
+    requirements, ignored = parse_spec(spec_text)
+    if not requirements:
+        raise RuntimeError("No parseable requirements found in spec.")
+
+    rtl = parse_rtl(rtl_paths, use_yosys=use_yosys)
+    results = [check_req_against_rtl(req, rtl, clk, rst_n) for req in requirements]
+    report = create_report(results, ignored, rtl, spec_path, rtl_paths)
+    formal = "\n".join(["// Auto-generated SVA bundle", ""] + [f"{r.generated_sva}\n" for r in results])
+    return report, formal
+
+
 def extract_status_map(report: dict) -> Dict[str, str]:
     m: Dict[str, str] = {}
     for r in report.get("results", []):
@@ -621,16 +640,14 @@ def main() -> int:
     formal_out = pathlib.Path(args.formal_out)
 
     try:
-        current_report = run_check(spec_path, rtl_paths, args.clk, args.rst_n, use_yosys=args.use_yosys)
+        current_report, formal_text = run_check_with_formal(
+            spec_path, rtl_paths, args.clk, args.rst_n, use_yosys=args.use_yosys
+        )
     except Exception as e:
         print(str(e), file=sys.stderr)
         return 2
 
-    # Regenerate SVA from report records.
-    reqs, _ = parse_spec(load_spec_text(spec_path))
-    rtl = parse_rtl(rtl_paths, use_yosys=False)
-    results = [check_req_against_rtl(req, rtl, args.clk, args.rst_n) for req in reqs]
-    write_formal_bundle(results, formal_out)
+    formal_out.write_text(formal_text)
 
     if args.rtl_old:
         old_paths = [pathlib.Path(x) for x in args.rtl_old]

@@ -1,0 +1,13 @@
+# Extended spec for parser validation
+REQ_001: When rst_n is low, valid shall be low.
+REQ_002: When rst_n is low, grant shall be low.
+REQ_003: When rst_n is low, ack shall be low.
+REQ_004: If req && ready, then grant shall be high.
+REQ_005: If req && ready, then grant shall be high in next cycle.
+REQ_006: If req, then grant shall be high.
+REQ_007: ack shall never be high when busy is low.
+REQ_008: valid shall be high only when ready is high.
+REQ_009: grant shall be high only when req is high.
+REQ_010: If busy, then ack shall be high.
+REQ_011: If !busy, then ack shall be low.
+REQ_012: If ready, then valid shall be high.

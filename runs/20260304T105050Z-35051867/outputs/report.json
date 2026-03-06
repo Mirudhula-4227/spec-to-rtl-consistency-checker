@@ -1,0 +1,66 @@
+{
+  "inputs": {
+    "spec": "/Users/mirudhulam/Documents/Playground/runs/20260304T105050Z-35051867/inputs/spec.txt",
+    "rtl": [
+      "/Users/mirudhulam/Documents/Playground/runs/20260304T105050Z-35051867/inputs/rtl.sv"
+    ]
+  },
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 1
+  },
+  "category_summary": {
+    "protocol": 1,
+    "timing": 1,
+    "logic": 1
+  },
+  "rtl_structure": {
+    "modules": [
+      "example"
+    ],
+    "signal_count": 8,
+    "always_blocks": 1,
+    "case_count": 0,
+    "dependency_edge_count": 2
+  },
+  "results": [
+    {
+      "req_id": "REQ_RST",
+      "text": "When rst_n is low, valid shall be low.",
+      "kind": "reset_force",
+      "category": "protocol",
+      "status": "PASS",
+      "evidence": "reset-like condition located; forced assignment located",
+      "mapped_signal": "valid",
+      "mapping_score": 1.0,
+      "confidence": 0.97,
+      "generated_sva": "property p_REQ_RST; @(posedge clk) (rst_n == 0) |-> (valid == 0); endproperty\nassert property(p_REQ_RST);"
+    },
+    {
+      "req_id": "REQ_GNT",
+      "text": "If req && ready, then grant shall be high in next cycle.",
+      "kind": "implication",
+      "category": "timing",
+      "status": "UNKNOWN",
+      "evidence": "condition+assignment heuristic evaluated",
+      "mapped_signal": "grant",
+      "mapping_score": 1.0,
+      "confidence": 0.975,
+      "generated_sva": "property p_REQ_GNT; @(posedge clk) disable iff (!rst_n) (req  and  ready) |=> (grant == 1); endproperty\nassert property(p_REQ_GNT);"
+    },
+    {
+      "req_id": "REQ_SAFE",
+      "text": "ack shall never be high when busy is low.",
+      "kind": "never",
+      "category": "logic",
+      "status": "PASS",
+      "evidence": "guard/assertion pattern found",
+      "mapped_signal": "ack",
+      "mapping_score": 1.0,
+      "confidence": 1.0,
+      "generated_sva": "property p_REQ_SAFE; @(posedge clk) disable iff (!rst_n) (busy == 0) |-> !(ack == 1); endproperty\nassert property(p_REQ_SAFE);"
+    }
+  ],
+  "ignored_spec_lines": []
+}
